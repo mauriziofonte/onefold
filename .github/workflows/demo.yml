@@ -11,7 +11,8 @@
 # to a branch other than main that changes a demo, or by hand (Actions > demo
 # > Run workflow, or `gh workflow run demo.yml --ref BRANCH`); never on main:
 # the GIFs reach main through a reviewed pull request. Its own commit, made
-# with the workflow token, does not start workflows again.
+# with the workflow token, does not start workflows again. On a Dependabot
+# branch it renders but commits nothing.
 # Actions are pinned by commit.
 name: demo
 
@@ -136,6 +137,10 @@ jobs:
   commit:
     name: commit the GIFs to this branch
     needs: [cli, gui]
+    # never on a Dependabot branch: a foreign commit stops Dependabot from
+    # rebasing its pull request, and a commit made with the workflow token
+    # starts no CI, so the pull request is left without checks
+    if: ${{ !startsWith(github.ref_name, 'dependabot/') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

@@ -18,6 +18,11 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+    ignore:
+      # v3 runs only VHS v2, a new renderer: the CLI GIFs move to it on
+      # purpose (demo.yml pins VHS v0.12.1), not inside a grouped bump
+      - dependency-name: charmbracelet/vhs-action
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: gomod
     directory: /
@@ -28,6 +33,12 @@ updates:
     groups:
       golang-x:
         patterns: ["golang.org/x/*"]
+    ignore:
+      # kept on v0.3: v1 drops the exif2, jpeg and xmp packages that
+      # internal/meta imports, so its update cannot resolve and fails the
+      # whole weekly run; moving to v1 is a port, not a bump
+      - dependency-name: github.com/evanoberholster/imagemeta
+        update-types: ["version-update:semver-major"]
 
   # The ClusterFuzzLite builder image, pinned by digest in its Dockerfile.
   - package-ecosystem: docker
