@@ -31,21 +31,23 @@ type Package struct {
 // in "/" copies that whole subtree under To.
 type File struct{ From, To string }
 
-// Pins verified 2026-10-06: exiftool against exiftool.org checksums-13.59.txt,
-// ffmpeg and 7-Zip against the GitHub release asset digests, xpdf against its
-// GPG signature (key A560 06CA 75CF 8B13 FA2F 120D F482 5F53 9727 1342 from
-// xpdfreader.com). BtbN keeps month-end builds for about two years: pin one of
-// those, never a daily build.
+// Pins verified 2026-10-06: ffmpeg and 7-Zip against the GitHub release asset
+// digests, xpdf against its GPG signature (key A560 06CA 75CF 8B13 FA2F 120D
+// F482 5F53 9727 1342 from xpdfreader.com); exiftool 2026-12-16 against
+// exiftool.org checksums.txt (13.69). BtbN keeps month-end builds for about
+// two years: pin one of those, never a daily build. ExifTool keeps only its
+// latest Windows zip on SourceForge and exiftool.org (13.59 was gone by
+// 2026-12-16): its pin must follow each ExifTool release.
 var windowsAMD64 = []Package{
 	{
-		ID: "exiftool", Name: "ExifTool", Version: "13.59", Provides: []string{"exiftool"},
-		URL:    "https://sourceforge.net/projects/exiftool/files/exiftool-13.59_64.zip/download",
-		Size:   11183675,
-		SHA256: "44b512b25af500724ba579d0a53c8fc5851628b692dd5e5d94ae4a15c2cba9ec",
+		ID: "exiftool", Name: "ExifTool", Version: "13.69", Provides: []string{"exiftool"},
+		URL:    "https://sourceforge.net/projects/exiftool/files/exiftool-13.69_64.zip/download",
+		Size:   11293343,
+		SHA256: "76a88a7bc13b0235b2d01f633cfb7964536ea9fe0dbafc2382a382b7d52d1c04",
 		Format: "zip",
 		Files: []File{
-			{From: "exiftool-13.59_64/exiftool(-k).exe", To: "exiftool.exe"},
-			{From: "exiftool-13.59_64/exiftool_files/", To: "exiftool_files/"},
+			{From: "exiftool-13.69_64/exiftool(-k).exe", To: "exiftool.exe"},
+			{From: "exiftool-13.69_64/exiftool_files/", To: "exiftool_files/"},
 		},
 		Home: "https://exiftool.org/", License: "Perl (Artistic / GPL)",
 	},
